@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { UpdateCard } from '../components/UpdateCard';
 import { MANAGEMENT_PORTAL_URL, SITE_URL } from '../lib/config';
 import { getManifest } from '../lib/data';
+import ComingSoonPage from './coming-soon/page';
 
 export const metadata: Metadata = {
   title: { absolute: 'SMART-SB — Sangguniang Bayan of Sta. Cruz, Davao del Sur' },
@@ -80,6 +81,8 @@ const governanceFeatures = [
 ];
 
 export default function HomePage() {
+  if (process.env.COMING_SOON_HOME === 'true') return <ComingSoonPage />;
+  
   const { stats, latest_updates: updates } = getManifest();
   const managementPortalUrl = MANAGEMENT_PORTAL_URL;
 
