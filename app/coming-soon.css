@@ -1,0 +1,55 @@
+
+/* ---------- Coming Soon page (append to globals.css) ---------- */
+.coming-soon-section {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  padding: 72px 0;
+  background: linear-gradient(180deg, var(--surface-soft) 0%, var(--bg) 100%);
+}
+.coming-soon-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+}
+.coming-soon-logo { width: min(260px, 70%); height: auto; margin-bottom: 24px; }
+.coming-soon-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.coming-soon-inner h1 {
+  margin: 0 0 16px;
+  color: var(--primary-strong);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+}
+.coming-soon-inner p { margin: 0 0 28px; color: var(--muted); font-size: 1.1rem; line-height: 1.6; }
+.coming-soon-progress {
+  width: min(320px, 80%);
+  height: 8px;
+  margin-bottom: 32px;
+  border-radius: 999px;
+  background: var(--surface-mid);
+  overflow: hidden;
+}
+.coming-soon-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  animation: coming-soon-slide 1.8s ease-in-out infinite alternate;
+}
+@keyframes coming-soon-slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+@media (prefers-reduced-motion: reduce) { .coming-soon-progress span { animation: none; width: 60%; } }
+.coming-soon-inner .hero-actions { justify-content: center; }

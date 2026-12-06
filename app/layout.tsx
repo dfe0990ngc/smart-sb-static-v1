@@ -4,6 +4,8 @@ import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 import { SITE_URL } from '../lib/config';
 import './globals.css';
+import '/coming-soon.css';
+import ComingSoonPage from './coming-soon';
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
@@ -22,9 +24,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <body>
-        <Navbar />
+        {/* <Navbar />
         <main>{children}</main>
-        <Footer />
+        <Footer /> */}
+
+        <main>
+          <ComingSoonPage />
+        </main>
       </body>
     </html>
   );
